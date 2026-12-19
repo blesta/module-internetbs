@@ -885,6 +885,18 @@ Configure::set('Internetbs.domain_fields.fr', [
     'dotFRContactEntityDUNS' => [
         'label' => Language::_('Internetbs.domain.dotFRContactEntityDUNS', true),
         'type' => 'text'
+    ],
+    'dotFRContactEntitySiren' => [
+        'label' => Language::_('Internetbs.domain.dotFRContactEntitySiren', true),
+        'type' => 'text'
+    ],
+    'dotFRContactEntityVat' => [
+        'label' => Language::_('Internetbs.domain.dotFRContactEntityVat', true),
+        'type' => 'text'
+    ],
+    'dotFRContactEntityWaldec' => [
+        'label' => Language::_('Internetbs.domain.dotFRContactEntityWaldec', true),
+        'type' => 'text'
     ]
 ]);
 

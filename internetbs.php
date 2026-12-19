@@ -753,6 +753,22 @@ class Internetbs extends RegistrarModule
     }
 
     /**
+     * Returns the contact types that the TLD-specific fields must be sent for
+     *
+     * @param string $tld The TLD, including the leading dot (e.g. ".fr")
+     * @return array A list of Internet.bs contact types
+     */
+    private function getTldContactTypes($tld)
+    {
+        // AFNIC requires the identification information on the registrant and the admin contact
+        if (in_array(strtolower((string) $tld), ['.fr', '.re', '.pm', '.tf', '.wf', '.yt'], true)) {
+            return ['Registrant', 'Admin'];
+        }
+
+        return ['Registrant'];
+    }
+
+    /**
      * Formats a phone number into +NNNNNNNNNNNNN
      *
      * @param string $number The phone number
@@ -986,15 +1002,22 @@ class Internetbs extends RegistrarModule
         }
 
         // Format TLD-specific fields
+        // Each field is sent for every contact type the registry needs it on. By default this is the
+        // registrant only. AFNIC domains (.fr, .re, .pm, .tf, .wf, .yt) need the identification fields on both
+        // the registrant and the admin contact, and a transfer only uses the admin contact.
         $tld_fields = (array) Configure::get('Internetbs.domain_fields' . $tld);
-        $contact_types = ['Registrant', 'Admin', 'Technical', 'Billing'];
+        $contact_types = $this->getTldContactTypes($tld);
         foreach ($tld_fields as $field_name => $field) {
-            foreach ($contact_types as $contact_type) {
-                if (isset($vars[$field_name])) {
+            if (!isset($vars[$field_name])) {
+                continue;
+            }
+
+            if ($vars[$field_name] !== '') {
+                foreach ($contact_types as $contact_type) {
                     $vars[$contact_type . '_' . $field_name] = $vars[$field_name];
-                    unset($vars[$field_name]);
                 }
             }
+            unset($vars[$field_name]);
         }
 
         return $vars;
