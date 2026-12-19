@@ -271,6 +271,9 @@ $lang['Internetbs.domain.dotFRContactEntityAnnounceNo'] = 'Announce Number (if A
 $lang['Internetbs.domain.dotFRContactEntityPageNo'] = 'Page Number (if Association)';
 $lang['Internetbs.domain.dotFROtherContactEntity'] = 'Entity (if Other)';
 $lang['Internetbs.domain.dotFRContactEntityDUNS'] = 'DUNS Number';
+$lang['Internetbs.domain.dotFRContactEntitySiren'] = 'SIREN Number (if Company)';
+$lang['Internetbs.domain.dotFRContactEntityVat'] = 'VAT Number';
+$lang['Internetbs.domain.dotFRContactEntityWaldec'] = 'Waldec Identifier (if Association)';
 
 $lang['Internetbs.domain.dotitEntityType'] = 'Entity Type';
 $lang['Internetbs.domain.dotitEntityType.1'] = 'Italian and foreign natural persons';
